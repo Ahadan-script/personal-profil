@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Name}} | Profil</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="hero">
+      <div class="avatar">{{.Initials}}</div>
+      <h1>{{.Name}}</h1>
+      <p class="role">{{.Role}}</p>
+    </header>
+
+    <section>
+      <h2>Tentang</h2>
+      <p>{{.About}}</p>
+    </section>
+
+    <section>
+      <h2>Skill</h2>
+      <ul class="tags">
+        {{range .Skills}}<li>{{.}}</li>{{end}}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Proyek</h2>
+      <div class="projects">
+        {{range .Projects}}
+        <a class="project" href="{{.URL}}" target="_blank" rel="noopener">
+          <h3>{{.Title}}</h3>
+          <p>{{.Desc}}</p>
+        </a>
+        {{end}}
+      </div>
+    </section>
+
+    <footer>
+      <ul class="links">
+        {{range .Links}}<li><a href="{{.URL}}" target="_blank" rel="noopener">{{.Label}}</a></li>{{end}}
+      </ul>
+      <p class="made">Dibuat dengan Go</p>
+    </footer>
+  </main>
+</body>
+</html>
